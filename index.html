@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豆豆 & 豆米儿 晚安签到 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(180deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 50%, rgba(15, 52, 96, 0.9) 100%),
+                        url('https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/ccv2%2F2026-02-26%2FMiniMax-M2.5%2F2026933775266484973%2Fdf53b12125bb542f6a833aa3208fefe8607f05ca2108ac815cd928a220fba69e..png?Expires=1772204563&OSSAccessKeyId=LTAI5tGLnRTkBjLuYPjNcKQ8&Signature=xfJAhkwz49KidS1ndrWBG7gG93U%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 顶部卡片 */
+        .header-card {
+            background: linear-gradient(145deg, #3d3d6b, #2a2a4a);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 182, 193, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-emoji {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        h1 {
+            background: linear-gradient(90deg, #ffb6c1, #ffc0cb, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #8892b0;
+            font-size: 14px;
+        }
+
+        /* 北京时间 */
+        .time-card {
+            background: linear-gradient(145deg, #252550, #1a1a3a);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 182, 193, 0.15);
+            text-align: center;
+        }
+
+        .time-label {
+            font-size: 13px;
+            color: #ffb6c1;
+            margin-bottom: 8px;
+        }
+
+        .time-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+        }
+
+        .date-display {
+            font-size: 14px;
+            color: #8892b0;
+            margin-top: 8px;
+        }
+
+        /* 签到卡片 */
+        .checkin-section {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .checkin-card {
+            background: linear-gradient(145deg, #4a4a7a, #3a3a5a);
+            border-radius: 25px;
+            padding: 25px 20px;
+            width: 220px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checkin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .checkin-card:hover::before {
+            left: 100%;
+        }
+
+        .checkin-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .checkin-card.doudou {
+            border-color: #ffb6c1;
+        }
+
+        .checkin-card.doumier {
+            border-color: #87ceeb;
+        }
+
+        .avatar {
+            font-size: 70px;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .checkin-card:hover .avatar {
+            transform: scale(1.1);
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .doudou .name {
+            color: #ffb6c1;
+        }
+
+        .doumier .name {
+            color: #87ceeb;
+        }
+
+        /* 留言输入框 */
+        .message-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 12px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .message-input::placeholder {
+            color: #6a6a9a;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: rgba(255, 182, 193, 0.5);
+        }
+
+        .checkin-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .doudou .checkin-btn {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: #8b4557;
+        }
+
+        .doumier .checkin-btn {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            color: #5a8a89;
+        }
+
+        .checkin-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+        }
+
+        .checkin-btn:disabled {
+            background: #5a5a8a;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .checkin-btn.checked {
+            background: linear-gradient(135deg, #84fab0, #8fd3f4);
+            color: #2d5a45;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #8892b0;
+        }
+
+        .status.checked {
+            color: #84fab0;
+            font-weight: bold;
+        }
+
+        /* 查看对方留言按钮 */
+        .view-msg-btn {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffb6c1;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-msg-btn:hover {
+            background: rgba(255, 182, 193, 0.2);
+        }
+
+        .view-msg-btn:disabled {
+            color: #6a6a9a;
+            cursor: not-allowed;
+        }
+
+        /* 日历部分 */
+        .calendar-section {
+            background: linear-gradient(145deg, #3d3d6b, #2a2a4a);
+            border-radius: 25px;
+            padding: 25px;
+            border: 2px solid rgba(255, 182, 193, 0.15);
+            margin-top: 20px;
+        }
+
+        .calendar-title {
+            text-align: center;
+            color: #ffb6c1;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-size: 11px;
+            color: #8892b0;
+            padding: 8px 0;
+            font-weight: bold;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #8892b0;
+            position: relative;
+        }
+
+        .calendar-day.has-data {
+            cursor: pointer;
+        }
+
+        .calendar-day.doudou-checked {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 182, 193, 0.1));
+            border: 1px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .calendar-day.doumier-checked {
+            background: linear-gradient(135deg, rgba(135, 206, 235, 0.3), rgba(135, 206, 235, 0.1));
+            border: 1px solid rgba(135, 206, 235, 0.5);
+        }
+
+        .calendar-day.both-checked {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.4), rgba(135, 206, 235, 0.2));
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .calendar-day.today {
+            border: 2px solid #ffb6c1;
+        }
+
+        .day-number {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .day-status {
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .day-status .doudou {
+            color: #ffb6c1;
+        }
+
+        .day-status .doumier {
+            color: #87ceeb;
+        }
+
+        .day-status .both {
+            color: #ffd700;
+        }
+
+        .day-msg-indicator {
+            position: absolute;
+            bottom: 2px;
+            font-size: 8px;
+        }
+
+        /* 月份切换 */
+        .month-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .month-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .month-btn:hover {
+            background: rgba(255, 182, 193, 0.3);
+        }
+
+        .month-display {
+            font-size: 18px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* 晚安问候弹窗 */
+        .greeting-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .greeting-overlay.show {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .greeting-card {
+            background: linear-gradient(145deg, #4a4a7a, #3a3a5a);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 3px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: popIn 0.5s ease;
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .greeting-avatar {
+            font-size: 100px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite;
+        }
+
+        .greeting-text {
+            font-size: 26px;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .greeting-text .highlight {
+            color: #ffb6c1;
+            font-size: 28px;
+        }
+
+        .greeting-hearts {
+            font-size: 35px;
+            margin-top: 15px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .close-hint {
+            color: #8892b0;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        /* 留言展示 */
+        .message-display {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .message-label {
+            font-size: 12px;
+            color: #8892b0;
+            margin-bottom: 8px;
+        }
+
+        .message-content {
+            font-size: 18px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        /* 底部装饰 */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #5a5a8a;
+            font-size: 12px;
+        }
+
+        .footer-stars {
+            font-size: 18px;
+            margin-bottom: 8px;
+            letter-spacing: 5px;
+        }
+
+        /* 背景星星 */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* 刷新提示 */
+        .reset-hint {
+            text-align: center;
+            color: #6a6a9a;
+            font-size: 12px;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景星星 -->
+    <div class="stars-container" id="stars"></div>
+
+    <div class="container">
+        <!-- 顶部 -->
+        <div class="header-card">
+            <div class="header-emoji">🌙✨</div>
+            <h1>💕 豆豆 & 豆米儿 💕</h1>
+            <p class="subtitle">每天都要说晚安哦~</p>
+        </div>
+
+        <!-- 北京时间 -->
+        <div class="time-card">
+            <div class="time-label">🕐 北京时间</div>
+            <div class="time-display" id="beijingTime">00:00:00</div>
+            <div class="date-display" id="beijingDate">加载中...</div>
+        </div>
+
+        <!-- 签到卡片 -->
+        <div class="checkin-section">
+            <!-- 豆豆 -->
+            <div class="checkin-card doudou">
+                <div class="avatar">🐷</div>
+                <div class="name">豆豆</div>
+                <textarea class="message-input" id="doudouMsg" placeholder="说一句想对豆米儿说的话..." rows="2"></textarea>
+                <button class="checkin-btn" id="doudouBtn" onclick="checkIn('doudou')">
+                    🌙 签到晚安
+                </button>
+                <div class="status" id="doudouStatus">今日未签到</div>
+                <button class="view-msg-btn" id="doudouViewMsg" onclick="viewPartnerMessage('doudou')" disabled>
+                    💬 查看豆米儿的留言
+                </button>
+            </div>
+
+            <!-- 豆米儿 -->
+            <div class="checkin-card doumier">
+                <div class="avatar">🐰</div>
+                <div class="name">豆米儿</div>
+                <textarea class="message-input" id="doumierMsg" placeholder="说一句想对豆豆说的话..." rows="2"></textarea>
+                <button class="checkin-btn" id="doumierBtn" onclick="checkIn('doumier')">
+                    🌙 签到晚安
+                </button>
+                <div class="status" id="doumierStatus">今日未签到</div>
+                <button class="view-msg-btn" id="doumierViewMsg" onclick="viewPartnerMessage('doumier')" disabled>
+                    💬 查看豆豆的留言
+                </button>
+            </div>
+        </div>
+
+        <!-- 重置提示 -->
+        <div class="reset-hint">
+            📅 签到记录每日凌晨5点自动更新~
+        </div>
+
+        <!-- 日历 -->
+        <div class="calendar-section">
+            <div class="calendar-title">📆 签到日历</div>
+
+            <div class="month-nav">
+                <button class="month-btn" onclick="changeMonth(-1)">◀</button>
+                <div class="month-display" id="monthDisplay">2026年2月</div>
+                <button class="month-btn" onclick="changeMonth(1)">▶</button>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-header">日</div>
+                <div class="calendar-header">一</div>
+                <div class="calendar-header">二</div>
+                <div class="calendar-header">三</div>
+                <div class="calendar-header">四</div>
+                <div class="calendar-header">五</div>
+                <div class="calendar-header">六</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-stars">✨ 🌟 💫 ⭐ ✨ 🌟 💫</div>
+            <p>💕 记得每天都要说晚安哦 💕</p>
+        </div>
+    </div>
+
+    <!-- 晚安问候弹窗 -->
+    <div class="greeting-overlay" id="greetingOverlay" onclick="closeGreeting()">
+        <div class="greeting-card" onclick="event.stopPropagation()">
+            <div class="greeting-avatar" id="greetingAvatar">🐷</div>
+            <div class="greeting-text">
+                <span id="greetingName">豆豆</span>说：<br>
+                <span class="highlight">爱豆亲豆好梦香香</span><br>
+                mermer安 💕
+            </div>
+            <div class="message-display" id="messageDisplay" style="display: none;">
+                <div class="message-label">💬 留言：</div>
+                <div class="message-content" id="messageContent"></div>
+            </div>
+            <div class="greeting-hearts">💕 💖 💗 💓 💞</div>
+            <div class="close-hint">点击任意处关闭</div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentMonth = new Date();
+
+        // 获取北京时间
+        function getBeijingTime() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + (8 * 3600000));
+        }
+
+        // 格式化时间
+        function formatTime(date) {
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        // 格式化日期
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            const weekday = weekdays[date.getDay()];
+            return `${year}年${month}月${day}日 ${weekday}`;
+        }
+
+        // 获取今天的签到key（凌晨5点后算新一天）
+        function getTodayKey() {
+            const beijing = getBeijingTime();
+            let day = beijing.getDate();
+            let month = beijing.getMonth() + 1;
+            let year = beijing.getFullYear();
+
+            // 北京时间凌晨5点前算前一天
+            if (beijing.getHours() < 5) {
+                const yesterday = new Date(beijing);
+                yesterday.setDate(yesterday.getDate() - 1);
+                day = yesterday.getDate();
+                month = yesterday.getMonth() + 1;
+                year = yesterday.getFullYear();
+            }
+
+            return `${year}-${month}-${day}`;
+        }
+
+        // 初始化时间
+        function initTime() {
+            const beijing = getBeijingTime();
+            document.getElementById('beijingTime').textContent = formatTime(beijing);
+            document.getElementById('beijingDate').textContent = formatDate(beijing);
+        }
+
+        setInterval(initTime, 1000);
+        initTime();
+
+        // 检查签到状态
+        function checkStatus() {
+            const today = getTodayKey();
+            const doudouStatus = localStorage.getItem(`checkin_${today}_doudou`);
+            const doumierStatus = localStorage.getItem(`checkin_${today}_doumier`);
+
+            if (doudouStatus) {
+                const btn = document.getElementById('doudouBtn');
+                btn.textContent = '✅ 已签到';
+                btn.classList.add('checked');
+                btn.disabled = true;
+                document.getElementById('doudouStatus').textContent = '今日已签到';
+                document.getElementById('doudouStatus').classList.add('checked');
+                // 启用查看留言按钮
+                document.getElementById('doudouViewMsg').disabled = false;
+            }
+
+            if (doumierStatus) {
+                const btn = document.getElementById('doumierBtn');
+                btn.textContent = '✅ 已签到';
+                btn.classList.add('checked');
+                btn.disabled = true;
+                document.getElementById('doumierStatus').textContent = '今日已签到';
+                document.getElementById('doumierStatus').classList.add('checked');
+                // 启用查看留言按钮
+                document.getElementById('doumierViewMsg').disabled = false;
+            }
+        }
+
+        // 签到功能
+        function checkIn(who) {
+            const today = getTodayKey();
+            const key = `checkin_${today}_${who}`;
+            const msgKey = `message_${today}_${who}`;
+            const beijing = getBeijingTime();
+            const checkinTime = formatTime(beijing);
+
+            // 获取留言
+            const msgInputId = who === 'doudou' ? 'doudouMsg' : 'doumierMsg';
+            const message = document.getElementById(msgInputId).value.trim();
+
+            // 保存签到状态
+            localStorage.setItem(key, checkinTime);
+            // 保存留言
+            if (message) {
+                localStorage.setItem(msgKey, message);
+            }
+
+            // 显示晚安问候 - 显示对方的说
+            let avatar, name;
+            if (who === 'doudou') {
+                avatar = '🐰';
+                name = '豆米儿';
+            } else {
+                avatar = '🐷';
+                name = '豆豆';
+            }
+
+            document.getElementById('greetingAvatar').textContent = avatar;
+            document.getElementById('greetingName').textContent = name;
+
+            // 显示留言（如果有）
+            const msgDisplay = document.getElementById('messageDisplay');
+            const msgContent = document.getElementById('messageContent');
+            if (message) {
+                msgContent.textContent = message;
+                msgDisplay.style.display = 'block';
+            } else {
+                msgDisplay.style.display = 'none';
+            }
+
+            document.getElementById('greetingOverlay').classList.add('show');
+
+            // 清空输入框
+            document.getElementById(msgInputId).value = '';
+
+            // 更新界面和日历
+            setTimeout(() => {
+                checkStatus();
+                renderCalendar();
+            }, 500);
+        }
+
+        // 查看对方留言
+        function viewPartnerMessage(who) {
+            const today = getTodayKey();
+            let partnerMsgKey, partnerName, partnerAvatar;
+
+            if (who === 'doudou') {
+                partnerMsgKey = `message_${today}_doumier`;
+                partnerName = '豆米儿';
+                partnerAvatar = '🐰';
+            } else {
+                partnerMsgKey = `message_${today}_doudou`;
+                partnerName = '豆豆';
+                partnerAvatar = '🐷';
+            }
+
+            const message = localStorage.getItem(partnerMsgKey);
+
+            document.getElementById('greetingAvatar').textContent = partnerAvatar;
+            document.getElementById('greetingName').textContent = partnerName;
+
+            const msgDisplay = document.getElementById('messageDisplay');
+            const msgContent = document.getElementById('messageContent');
+
+            if (message) {
+                msgContent.textContent = message;
+                msgDisplay.style.display = 'block';
+            } else {
+                msgContent.textContent = '对方还没有留话...';
+                msgDisplay.style.display = 'block';
+            }
+
+            document.getElementById('greetingOverlay').classList.add('show');
+        }
+
+        // 关闭问候
+        function closeGreeting() {
+            document.getElementById('greetingOverlay').classList.remove('show');
+        }
+
+        // 切换月份
+        function changeMonth(delta) {
+            currentMonth.setMonth(currentMonth.getMonth() + delta);
+            renderCalendar();
+        }
+
+        // 渲染日历
+        function renderCalendar() {
+            const year = currentMonth.getFullYear();
+            const month = currentMonth.getMonth() + 1;
+
+            document.getElementById('monthDisplay').textContent = `${year}年${month}月`;
+
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const firstDay = new Date(year, month - 1, 1).getDay();
+            const daysInMonth = new Date(year, month, 0).getDate();
+            const today = getBeijingTime();
+            const todayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+
+            // 空白天数
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day';
+                emptyDay.style.background = 'transparent';
+                grid.appendChild(emptyDay);
+            }
+
+            // 日期
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayKey = `${year}-${month}-${day}`;
+                const dayEl = document.createElement('div');
+                dayEl.className = 'calendar-day';
+
+                const doudouChecked = localStorage.getItem(`checkin_${dayKey}_doudou`);
+                const doumierChecked = localStorage.getItem(`checkin_${dayKey}_doumier`);
+                const doudouMsg = localStorage.getItem(`message_${dayKey}_doudou`);
+                const doumierMsg = localStorage.getItem(`message_${dayKey}_doumier`);
+
+                if (doudouChecked || doumierChecked) {
+                    dayEl.classList.add('has-data');
+
+                    if (doudouChecked && doumierChecked) {
+                        dayEl.classList.add('both-checked');
+                    } else if (doudouChecked) {
+                        dayEl.classList.add('doudou-checked');
+                    } else if (doumierChecked) {
+                        dayEl.classList.add('doumier-checked');
+                    }
+                }
+
+                if (dayKey === todayKey) {
+                    dayEl.classList.add('today');
+                }
+
+                // 留言标记
+                let msgIndicator = '';
+                if (doudouMsg || doumierMsg) {
+                    msgIndicator = '💬';
+                }
+
+                dayEl.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-status">
+                        ${doudouChecked ? '<span class="doudou">🐷</span>' : ''}
+                        ${doumierChecked ? '<span class="doumier">🐰</span>' : ''}
+                        ${doudouChecked && doumierChecked ? '<span class="both">💕</span>' : ''}
+                    </div>
+                    ${msgIndicator ? `<div class="day-msg-indicator">${msgIndicator}</div>` : ''}
+                `;
+
+                grid.appendChild(dayEl);
+            }
+        }
+
+        // 创建背景星星
+        function createStars() {
+            const container = document.getElementById('stars');
+            const emojis = ['✨', '⭐', '🌟', '💫', '💕', '💖', '💗'];
+
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = (15 + Math.random() * 20) + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.opacity = 0.1 + Math.random() * 0.3;
+                container.appendChild(star);
+            }
+        }
+
+        // 页面加载
+        window.onload = function() {
+            createStars();
+            checkStatus();
+            renderCalendar();
+        };
+    </script>
+</body>
+</html>
